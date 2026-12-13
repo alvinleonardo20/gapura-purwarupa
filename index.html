@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAPURA · Purwarupa Pintu Syariah sejak e-KYC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<style>
+:root{--navy:#0B3C5D;--marun:#14866D;--biru:#1E7FC2;--abu:#F1F2F4;--garis:#DADDE3;--abu2:#5F6672;--teks:#1F2329;--hijau:#0E6B4F;--marun-muda:#E3F4EE;--biru-muda:#E3F0FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--teks);background:#fff;line-height:1.55;font-size:15px}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+/* SIDEBAR */
+aside{background:var(--navy);color:#fff;padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo svg{flex:none}
+.logo b{font-size:22px;letter-spacing:.5px}
+.logo small{display:block;font-size:11px;opacity:.75;line-height:1.3}
+aside a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;opacity:.82;transition:.15s}
+aside a:hover,aside a.on{background:rgba(255,255,255,.12);opacity:1}
+aside a .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;flex:none}
+aside a.on .n{background:var(--marun)}
+.sb-foot{margin-top:auto;font-size:11px;opacity:.7;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.tag-sim{display:inline-block;background:#FFE8A3;color:#6B4E00;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.3px}
+main{padding:0 0 60px}
+section{padding:40px 48px;border-bottom:1px solid var(--garis)}
+h1{font-size:34px;line-height:1.2;color:var(--navy)}
+h2{font-size:24px;color:var(--navy);margin-bottom:6px}
+.lead{color:var(--abu2);max-width:760px}
+.kicker{color:var(--marun);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+/* HERO */
+.hero{background:linear-gradient(180deg,#F6F8FC,#fff);display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.kpi div{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--marun)}
+.kpi span{font-size:12.5px;color:var(--abu2)}
+.gate{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:20px}
+.gate h3{font-size:15px;color:var(--navy);margin-bottom:10px}
+.src{font-size:11.5px;color:var(--abu2);background:var(--abu);border-radius:8px;padding:6px 10px;margin-top:12px}
+/* ALUR */
+.alur{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.mod{border:2px solid var(--marun);background:var(--marun-muda);border-radius:14px;padding:14px;position:relative}
+.mod b{color:var(--marun);font-size:18px}
+.mod p{font-size:13px}
+.mod .pasal{font-size:11.5px;color:var(--abu2);margin-top:6px}
+.mod:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:42%;font-weight:700;color:var(--abu2)}
+.masalah{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.akar{border:1px solid var(--biru);background:var(--biru-muda);border-radius:14px;padding:14px;font-size:13.5px}
+.akar .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--marun);color:#fff;font-weight:700;margin-bottom:6px}
+.akar .jawab{margin-top:8px;font-size:12.5px;color:var(--hijau);font-weight:600}
+/* SIMULASI */
+.sim{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:20px;align-items:start}
+.hp{border:10px solid #111;border-radius:36px;background:#fff;min-height:620px;padding:18px 16px;box-shadow:0 18px 40px rgba(21,48,92,.18);position:relative}
+.hp .bar{font-size:11px;color:var(--abu2);display:flex;justify-content:space-between;margin-bottom:10px}
+.hp h4{font-size:16px;color:var(--navy);margin-bottom:4px}
+.hp .sub{font-size:12px;color:var(--abu2);margin-bottom:12px}
+.step{display:none}.step.on{display:block}
+label.f{display:block;font-size:12px;color:var(--abu2);margin:8px 0 3px}
+.inp{width:100%;border:1px solid var(--garis);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;background:var(--abu)}
+.tanya{border:2px solid var(--marun);border-radius:14px;padding:12px;margin-top:12px;background:var(--marun-muda)}
+.tanya b{font-size:14px;color:var(--marun)}
+.pil{display:flex;gap:8px;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;background:var(--navy);color:#fff;width:100%}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.m{background:var(--marun)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:11.5px;color:var(--abu2);margin-top:8px}
+.rek{border:1px solid var(--garis);border-radius:12px;padding:10px;margin-top:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.ok{color:var(--hijau);font-weight:700}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin-top:10px}
+.saham{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--abu);padding:7px 0;font-size:13px}
+.saham small{color:var(--abu2)}
+.pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px}
+.pill.s{background:#E2F3EA;color:var(--hijau)}.pill.r{background:var(--abu);color:var(--abu2)}
+.trail{background:var(--abu);border-radius:14px;padding:16px}
+.trail h4{color:var(--navy);font-size:15px;margin-bottom:8px}
+.log{list-style:none;font-size:13px}
+.log li{padding:8px 10px;border-left:3px solid var(--garis);margin-bottom:6px;background:#fff;border-radius:0 8px 8px 0}
+.log li.m{border-color:var(--marun)}.log li.b{border-color:var(--biru)}
+.prog{display:flex;gap:6px;margin-bottom:14px}
+.prog span{flex:1;height:5px;border-radius:5px;background:var(--garis)}
+.prog span.on{background:var(--marun)}
+/* DASBOR */
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.card{border:1px solid var(--garis);border-radius:16px;padding:18px}
+.card h3{font-size:15px;color:var(--navy);margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--marun)}
+.status{font-size:20px;font-weight:700;margin-top:10px}
+.lanjut{color:var(--hijau)}.henti{color:#C0392B}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+td{border-bottom:1px solid var(--garis);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#FAFBFC}
+.fase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.fase div{border-radius:14px;padding:14px;font-size:13px}
+@media (max-width:980px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;flex-direction:row;flex-wrap:wrap}.hero,.sim,.dash{grid-template-columns:1fr}.alur,.masalah,.fase{grid-template-columns:1fr 1fr}section{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14866D"/><path d="M9 32V16l11-7 11 7v16h-6V21h-10v11z" fill="#fff"/></svg>
+    <div><b>GAPURA</b><small>Pintu syariah sejak<br>pembukaan rekening</small></div>
+  </div>
+  <a href="#beranda" class="on"><span class="n">⌂</span>Masalah</a>
+  <a href="#alur"><span class="n">→</span>Cara kerja</a>
+  <a href="#simulasi"><span class="n">1</span>Simulasi e-KYC</a>
+  <a href="#dasbor"><span class="n">2</span>Dasbor OJK</a>
+  <a href="#peta"><span class="n">3</span>Peta jalan</a>
+  <a href="#data"><span class="n">i</span>Data nyata vs simulasi</a>
+  <div class="sb-foot">Purwarupa esai Capital Market Essay Competition 2026 · GIS BEI UNUSA<br>Stevia Noto Wicaksono · PKN STAN<br><span class="tag-sim">BUKAN APLIKASI RESMI</span></div>
+</aside>
+<main>
+<section id="beranda" class="hero">
+  <div>
+    <div class="kicker">Navigasi pasar modal syariah</div>
+    <h1>Sahamnya sudah syariah. Pintunya belum.</h1>
+    <p class="lead" style="margin-top:12px">Tujuh dari sepuluh saham di bursa tergolong syariah, tetapi hanya satu dari 40 investor saham yang masuk lewat jalur syariah. GAPURA menambahkan satu pertanyaan di layar pembukaan rekening agar niat syariah tidak hilang di pintu masuk.</p>
+    <div class="kpi">
+      <div><b>1 : 40</b><span>investor saham lewat jalur syariah, Des 2025</span></div>
+      <div><b>70,3%</b><span>saham tercatat yang tergolong syariah</span></div>
+      <div><b>43,07%</b><span>literasi keuangan syariah (SNLIK 2026)</span></div>
+    </div>
+    <div class="src">Sumber: Investortrust (2026), KSEI (2026), BPS (2026), diolah penulis</div>
+  </div>
+  <div class="gate">
+    <h3>Porsi investor syariah tidak bergerak (%)</h3>
+    <svg viewBox="0 0 420 230" width="100%" role="img" aria-label="Grafik porsi investor syariah 2022 sampai 2025">
+      <line x1="30" y1="200" x2="410" y2="200" stroke="#DADDE3"/>
+      <g font-family="Montserrat" font-weight="700" text-anchor="middle">
+        <rect x="45" y="47" width="62" height="153" rx="6" fill="#1E7FC2"/><text x="76" y="38" font-size="16" fill="#1F2329">2,66</text><text x="76" y="222" font-size="13" fill="#1F2329">2022</text>
+        <rect x="137" y="49" width="62" height="151" rx="6" fill="#1E7FC2"/><text x="168" y="40" font-size="16" fill="#1F2329">2,63</text><text x="168" y="222" font-size="13" fill="#1F2329">2023</text>
+        <rect x="229" y="48" width="62" height="152" rx="6" fill="#1E7FC2"/><text x="260" y="39" font-size="16" fill="#1F2329">2,65</text><text x="260" y="222" font-size="13" fill="#1F2329">2024</text>
+        <rect x="321" y="55" width="62" height="145" rx="6" fill="#14866D"/><text x="352" y="46" font-size="16" fill="#1F2329">2,52</text><text x="352" y="222" font-size="13" fill="#1F2329">2025</text>
+      </g>
+    </svg>
+    <p style="font-size:13px;color:#5F6672">Investor syariah hampir dua kali lipat sejak 2022, tetapi pintu reguler tumbuh lebih cepat (34,8% lawan 28,2% pada 2025).</p>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="kicker">Tiga akar, empat modul</div>
+  <h2>Setiap modul menjawab satu akar masalah</h2>
+  <div class="masalah">
+    <div class="akar"><span class="no">1</span><br><b>Label syariah melekat pada produk, bukan rekening.</b><div class="jawab">Dijawab TANYA dan TANDA</div></div>
+    <div class="akar"><span class="no">2</span><br><b>Jalur AB-SOTS harus dicari sendiri.</b><div class="jawab">Dijawab ARAH</div></div>
+    <div class="akar"><span class="no">3</span><br><b>Perbaikan bertumpu pada informasi, bukan struktur pilihan.</b><div class="jawab">Dijawab TANYA dan SARING</div></div>
+  </div>
+  <div class="alur">
+    <div class="mod"><b>TANYA</b><p>Satu pertanyaan preferensi syariah di formulir e-KYC.</p><div class="pasal">POJK 22/2023</div></div>
+    <div class="mod"><b>ARAH</b><p>Jawaban “Ya” dibuka di AB-SOTS dengan RDN bank syariah.</p><div class="pasal">Pasal 6 POJK 15/POJK.04/2015 · Fatwa DSN-MUI 80/2011</div></div>
+    <div class="mod"><b>TANDA</b><p>Preferensi disimpan pada SID atas persetujuan eksplisit, bisa dicabut.</p><div class="pasal">Pasal 20 ayat 2 huruf a UU 27/2022</div></div>
+    <div class="mod"><b>SARING</b><p>Layar awal menampilkan Daftar Efek Syariah, nonhalal maks. 5%.</p><div class="pasal">POJK 8/2025</div></div>
+  </div>
+</section>
+
+<section id="simulasi">
+  <div class="kicker">Simulasi e-KYC <span class="tag-sim">DATA CONTOH</span></div>
+  <h2>Coba buka rekening seperti mahasiswa baru</h2>
+  <p class="lead">Ikuti layar di ponsel. Catatan sistem di sebelah kanan menunjukkan apa yang terjadi di balik layar pada anggota bursa, bank, dan KSEI.</p>
+  <div class="sim">
+    <div class="hp">
+      <div class="bar"><span>09.41</span><span>Sekuritas Contoh</span></div>
+      <div class="prog"><span id="p1" class="on"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span></div>
+      <!-- 1 -->
+      <div class="step on" id="s1">
+        <h4>Data diri</h4><div class="sub">Langkah 1 dari 4 · e-KYC</div>
+        <label class="f">Nama sesuai KTP</label><input class="inp" value="Mahasiswa Contoh" aria-label="Nama">
+        <label class="f">Pekerjaan</label><input class="inp" value="Pelajar/Mahasiswa" aria-label="Pekerjaan">
+        <div class="tanya">
+          <b>TANYA · Mau berinvestasi lewat jalur syariah?</b>
+          <div style="font-size:12px;margin-top:4px">Jalur syariah memakai sistem perdagangan syariah dan rekening dana di bank syariah. Kamu bisa mengubah pilihan kapan saja.</div>
+          <div class="pil"><button class="btn m" onclick="pilih(true)">Ya</button><button class="btn ghost" onclick="pilih(false)">Tidak</button></div>
+        </div>
+        <div class="note">Tidak ada janji imbal hasil. Jalur syariah tidak melindungi dari turunnya harga.</div>
+      </div>
+      <!-- 2 -->
+      <div class="step" id="s2">
+        <h4 id="s2j">ARAH · Rekening disiapkan</h4><div class="sub">Langkah 2 dari 4</div>
+        <div id="s2isi"></div>
+        <button class="btn" style="margin-top:14px" onclick="ke(3)">Lanjut</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="ubah()">Ubah pilihan jalur</button>
+      </div>
+      <!-- 3 -->
+      <div class="step" id="s3">
+        <h4>TANDA · Izin penanda data</h4><div class="sub">Langkah 3 dari 4 · UU 27/2022</div>
+        <div style="font-size:13px">Pilihan syariahmu akan dicatat sebagai penanda pada SID di KSEI agar tetap terbawa bila kamu pindah sekuritas.</div>
+        <div class="chk"><input type="checkbox" id="izin" onchange="document.getElementById('b3').disabled=!this.checked"><label for="izin">Saya setuju penanda syariah disimpan hanya untuk penempatan rekening. Saya bisa mencabutnya kapan saja.</label></div>
+        <button class="btn m" id="b3" style="margin-top:14px" disabled onclick="setuju()">Setuju dan simpan</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="lewati()">Lewati penanda</button>
+      </div>
+      <!-- 4 -->
+      <div class="step" id="s4">
+        <h4>SARING · Layar awal</h4><div class="sub" id="s4sub">Daftar Efek Syariah · data contoh</div>
+        <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="fDES" checked onchange="render()"> Tampilkan hanya efek syariah (DES)</label>
+        <div id="daftar"></div>
+        <div class="note">Nama emiten fiktif. Daftar resmi mengikuti DES yang diterbitkan OJK.</div>
+        <button class="btn ghost" style="margin-top:10px" onclick="ulang()">Ulangi simulasi</button>
+      </div>
+    </div>
+    <div>
+      <div class="trail">
+        <h4>Catatan sistem di balik layar</h4>
+        <ul class="log" id="log"><li>Calon investor membuka formulir e-KYC.</li></ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Yang berubah dibanding hari ini</h3>
+        <table><tr><th>Hari ini</th><th>Dengan GAPURA</th></tr>
+        <tr><td>Investor harus tahu dan mencari AB-SOTS sendiri</td><td>Satu pertanyaan di e-KYC, jalur dibuka otomatis</td></tr>
+        <tr><td>Niat syariah tidak tercatat</td><td>Penanda di SID atas izin, bisa dicabut</td></tr>
+        <tr><td>Layar awal berisi semua saham</td><td>Layar awal DES untuk yang memilih syariah</td></tr>
+        <tr><td>Pindah jalur = pindah sekuritas</td><td>Ubah pilihan kapan saja</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dasbor">
+  <div class="kicker">Dasbor kohort OJK <span class="tag-sim">DATA CONTOH</span></div>
+  <h2>Gerbang lanjut atau henti</h2>
+  <p class="lead">Perluasan hanya berlanjut bila porsi investor syariah aktif di kohort GAPURA melampaui garis dasar nasional 19,9 persen (43.135 dari 217.157 investor syariah, 2025). Geser untuk melihat keputusan gerbang.</p>
+  <div class="dash">
+    <div class="card">
+      <h3>Porsi aktif kohort GAPURA (angka simulasi)</h3>
+      <input type="range" id="sl" min="5" max="40" value="24" oninput="gerbang()" aria-label="Porsi aktif kohort">
+      <svg viewBox="0 0 400 70" width="100%" aria-hidden="true">
+        <rect x="0" y="22" width="400" height="22" rx="11" fill="#F1F2F4"/>
+        <rect id="barK" x="0" y="22" width="200" height="22" rx="11" fill="#1F7A4D"/>
+        <line id="garis" x1="0" y1="12" x2="0" y2="54" stroke="#0B3C5D" stroke-width="3" stroke-dasharray="4 3"/>
+        <text id="garisT" x="0" y="66" font-size="11" font-family="Montserrat" fill="#0B3C5D" text-anchor="middle">garis dasar 19,9%</text>
+      </svg>
+      <div class="status" id="st"></div>
+    </div>
+    <div class="card">
+      <h3>Tiga pagar yang tidak boleh dilanggar</h3>
+      <ul style="padding-left:18px;font-size:13.5px">
+        <li>Pilihan bisa diubah kapan saja, tanpa ganti sekuritas.</li>
+        <li>Data preferensi hanya untuk penempatan rekening.</li>
+        <li>Layar dilarang menjanjikan saham syariah lebih menguntungkan.</li>
+      </ul>
+      <h3 style="margin-top:14px">Dua jalan pintas yang ditolak</h3>
+      <ul style="padding-left:18px;font-size:13.5px">
+        <li>Mewajibkan semua rekening syariah, karena menyingkirkan investor nonmuslim.</li>
+        <li>Menambah seminar saja, karena layar tetap sama.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="peta">
+  <div class="kicker">Peta jalan</div>
+  <h2>Mulai kecil di Jawa Timur, lalu nasional</h2>
+  <div class="fase">
+    <div style="background:var(--biru-muda);border:1px solid var(--biru)"><b style="color:var(--biru)">Fase 1 · Jan–Jun 2027</b><br>Kota Surabaya, Kota Kediri, Kab. Ponorogo. TANYA mode bayangan lewat galeri kampus seperti GIS BEI UNUSA.<br><b>G1 Juni 2027</b></div>
+    <div style="background:#E2EAF1;border:1px solid var(--navy)"><b style="color:var(--navy)">Fase 2 · Jul 2027–Des 2028</b><br>38 kab/kota Jawa Timur (3,1 juta investor). ARAH dan TANDA aktif.<br><b>G2 Desember 2028 · aktif &gt; 19,9%</b></div>
+    <div style="background:var(--marun-muda);border:1px solid var(--marun)"><b style="color:var(--marun)">Fase 3 · 2029</b><br>Nasional, keempat modul aktif. Indikator: investor baru jalur syariah yang masih aktif setahun kemudian.</div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="kicker">Kejujuran data</div>
+  <h2>Mana yang dihitung nyata, mana yang disimulasikan</h2>
+  <table>
+    <tr><th>Elemen</th><th>Status</th><th>Sumber</th></tr>
+    <tr><td>Porsi investor syariah 2022–2025, rasio 1:40</td><td><b class="ok">Nyata, dihitung</b></td><td>Kontan (2024), Investortrust (2026), KSEI (2026)</td></tr>
+    <tr><td>70,3% saham syariah, garis dasar aktif 19,9%</td><td><b class="ok">Nyata, dihitung</b></td><td>Investortrust (2026)</td></tr>
+    <tr><td>Literasi syariah 43,07%</td><td><b class="ok">Nyata</b></td><td>BPS (2026)</td></tr>
+    <tr><td>Batas nonhalal 5%, DES 639 saham</td><td><b class="ok">Nyata</b></td><td>POJK 8/2025, OJK (2026c)</td></tr>
+    <tr><td>Nama sekuritas, emiten, dan daftar saham di ponsel</td><td><span class="tag-sim">SIMULASI</span></td><td>Fiktif untuk peragaan</td></tr>
+    <tr><td>Porsi aktif kohort di dasbor</td><td><span class="tag-sim">SIMULASI</span></td><td>Penggeser untuk peragaan gerbang</td></tr>
+  </table>
+</section>
+</main>
+</div>
+<script>
+const SAHAM=[['EMTA','Emiten Agro Tani',1],['EMTB','Emiten Bank Konvensional',0],['EMTC','Emiten Semen Contoh',1],['EMTD','Emiten Telko Contoh',1],['EMTE','Emiten Rokok Contoh',0],['EMTF','Emiten Farmasi Contoh',1],['EMTG','Emiten Ritel Contoh',1]];
+let syariah=null;
+const $=id=>document.getElementById(id);
+function log(t,c){const li=document.createElement('li');li.textContent=t;if(c)li.className=c;$('log').appendChild(li)}
+function ke(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');for(let i=1;i<=4;i++)$('p'+i).classList.toggle('on',i<=n);if(n===4)render()}
+function pilih(ya){syariah=ya;
+ log(ya?'TANYA: calon investor menjawab "Ya".':'TANYA: calon investor menjawab "Tidak".','m');
+ if(ya){$('s2j').textContent='ARAH · Jalur syariah disiapkan';$('s2isi').innerHTML='<div class="rek"><span>Rekening efek di AB-SOTS</span><span class="ok">siap</span></div><div class="rek"><span>RDN di bank syariah</span><span class="ok">siap</span></div><div class="note">Tidak perlu pindah sekuritas. Sistem perdagangan syariah otomatis aktif.</div>';
+  log('ARAH: rekening dibuka pada jalur AB-SOTS.','m');log('Bank RDN syariah membuka rekening dana nasabah.','b')}
+ else{$('s2j').textContent='Jalur reguler disiapkan';$('s2isi').innerHTML='<div class="rek"><span>Rekening efek reguler</span><span class="ok">siap</span></div><div class="rek"><span>RDN bank umum</span><span class="ok">siap</span></div><div class="note">Kamu tetap bisa beralih ke jalur syariah kapan saja.</div>';
+  log('Jalur reguler dilayani seperti biasa.')}
+ ke(2)}
+function ubah(){log('Calon investor mengubah pilihan jalur.','m');pilih(!syariah)}
+function setuju(){log('TANDA: penanda syariah ditulis ke SID di KSEI atas persetujuan eksplisit.','b');ke(4)}
+function lewati(){log('Penanda tidak disimpan. Rekening tetap berjalan.');ke(4)}
+function render(){const f=$('fDES').checked;
+ if(syariah===false){$('fDES').checked=false}
+ $('s4sub').textContent=syariah?'Daftar Efek Syariah · data contoh':'Semua efek · jalur reguler · data contoh';
+ const d=SAHAM.filter(s=>!($('fDES').checked)||s[2]);
+ $('daftar').innerHTML=d.map(s=>`<div class="saham"><span><b>${s[0]}</b><br><small>${s[1]}</small></span><span class="pill ${s[2]?'s':'r'}">${s[2]?'Syariah':'Non-DES'}</span></div>`).join('');
+ if(!render.done){log(syariah?'SARING: layar awal menampilkan DES (nonhalal maks. 5%).':'Layar awal reguler menampilkan semua efek.','m');log('KSEI menghitung data agregat kohort untuk dasbor OJK.','b');render.done=1}}
+function ulang(){syariah=null;render.done=0;$('izin').checked=false;$('b3').disabled=true;$('log').innerHTML='<li>Calon investor membuka formulir e-KYC.</li>';ke(1)}
+function gerbang(){const v=+$('sl').value,base=19.9,sx=x=>x/40*400;
+ $('barK').setAttribute('width',sx(v));$('barK').setAttribute('fill',v>base?'#14866D':'#C0392B');
+ $('garis').setAttribute('x1',sx(base));$('garis').setAttribute('x2',sx(base));$('garisT').setAttribute('x',sx(base));
+ $('st').innerHTML=v>base?`<span class="lanjut">${v}% · LANJUT ke fase berikutnya</span>`:`<span class="henti">${v}% · HENTI, perluasan dihentikan</span>`}
+gerbang();
+document.querySelectorAll('aside a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('aside a').forEach(x=>x.classList.remove('on'));a.classList.add('on')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
